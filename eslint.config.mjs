@@ -1,19 +1,17 @@
 import globals from 'globals';
 import reactPlugin from 'eslint-plugin-react';
 import babelParser from '@babel/eslint-parser';
-import prettierPlugin from 'eslint-plugin-prettier';
-import reactHooksPlugin from 'eslint-plugin-react-hooks';
+import prettierPlugin from 'eslint-plugin-prettier/recommended';
+import hooksPlugin from 'eslint-plugin-react-hooks';
 import importPlugin from 'eslint-plugin-import-x';
 
 export default [
   importPlugin.flatConfigs.recommended,
   importPlugin.flatConfigs.react,
+  reactPlugin.configs.flat.recommended,
+  reactPlugin.configs.flat['jsx-runtime'],
+  hooksPlugin.configs.flat['recommended-latest'],
   {
-    plugins: {
-      react: reactPlugin,
-      reactHooks: reactHooksPlugin,
-      prettierPlugin
-    },
     ignores: ['node_modules/**'],
     languageOptions: {
       globals: {
@@ -27,10 +25,6 @@ export default [
         requireConfigFile: false
       }
     },
-    rules: {
-      'react/jsx-uses-react': 0,
-      'react/react-in-jsx-scope': 0
-    },
     settings: {
       react: {
         version: 'detect'
@@ -41,5 +35,6 @@ export default [
         }
       }
     }
-  }
+  },
+  prettierPlugin
 ];

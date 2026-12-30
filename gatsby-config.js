@@ -103,9 +103,17 @@ module.exports = {
       resolve: 'gatsby-plugin-algolia-docsearch-options',
       options: algoliaOptions
     },
+    {
+      resolve: 'gatsby-plugin-eslint',
+      options: {
+        configType: 'flat',
+        stages: ['develop'],
+        extensions: ['js'],
+        exclude: ['node_modules', '.cache', 'public']
+      }
+    },
     'gatsby-plugin-image',
     'gatsby-plugin-offline',
-    'gatsby-plugin-react-helmet',
     'gatsby-plugin-sharp',
     'gatsby-plugin-sitemap',
     'gatsby-transformer-json',
