@@ -1,19 +1,25 @@
 import { Fragment } from 'react';
-import { graphql, Link } from 'gatsby';
-import PropTypes from 'prop-types';
+import { graphql, Link, type PageProps } from 'gatsby';
 import { Container, Row, Col, ListGroup, ListGroupItem } from 'react-bootstrap';
 
 import SEO from 'components/seo';
 import NotFoundPage from 'pages/404';
 import Layout from 'components/layout';
+import type { Review } from 'types';
 import { getReviewUrl } from 'utils';
 
-export default function ReviewsPage({ data }) {
+type ReviewSummary = Pick<Review, 'title' | 'vendor'>;
+
+interface ReviewsData {
+  allReviewsJson: { edges: { node: ReviewSummary }[] };
+}
+
+export default function ReviewsPage({ data }: PageProps<ReviewsData>) {
   if (!data || !data.allReviewsJson) {
     return <NotFoundPage />;
   }
-  const vendors = [];
-  const reviews = new Map();
+  const vendors: Review['vendor'][] = [];
+  const reviews = new Map<string, ReviewSummary[]>();
 
   for (const { node } of data.allReviewsJson.edges) {
     const {
@@ -25,7 +31,7 @@ export default function ReviewsPage({ data }) {
       reviews.set(code, []);
     }
 
-    reviews.get(code).push(node);
+    reviews.get(code)?.push(node);
   }
 
   return (
@@ -43,7 +49,7 @@ export default function ReviewsPage({ data }) {
               <Fragment key={vendor.code}>
                 <h2>{vendor.name}</h2>
                 <ListGroup>
-                  {reviews.get(vendor.code).map((review) => (
+                  {reviews.get(vendor.code)?.map((review) => (
                     <ListGroupItem
                       key={`${review.vendor.code}-${review.title}`}
                     >
@@ -59,14 +65,6 @@ export default function ReviewsPage({ data }) {
     </Layout>
   );
 }
-
-ReviewsPage.propTypes = {
-  data: PropTypes.shape({
-    allReviewsJson: PropTypes.shape({
-      edges: PropTypes.arrayOf(PropTypes.object)
-    })
-  })
-};
 
 export const pageQuery = graphql`
   query {

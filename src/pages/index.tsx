@@ -3,28 +3,47 @@ import {
   faArrowCircleLeft
 } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { graphql } from 'gatsby';
-import { GatsbyImage, getImage } from 'gatsby-plugin-image';
-import PropTypes from 'prop-types';
+import { graphql, type PageProps } from 'gatsby';
+import {
+  GatsbyImage,
+  getImage,
+  type IGatsbyImageData
+} from 'gatsby-plugin-image';
 import { Container, Row, Col, Carousel } from 'react-bootstrap';
 
 import SEO from 'components/seo';
 import Layout from 'components/layout';
 import FeaturedPost from 'components/featuredPost';
 
-export default function IndexPage({ data }) {
+interface IndexData {
+  articles: {
+    nodes: {
+      children: {
+        frontmatter: { author: string; path: string; title: string };
+        excerpt: string;
+        parent: { relativeDirectory: string };
+      }[];
+    }[];
+  };
+  images: {
+    nodes: {
+      relativePath: string;
+      childImageSharp: { gatsbyImageData: IGatsbyImageData } | null;
+    }[];
+  };
+}
+
+export default function IndexPage({ data }: PageProps<IndexData>) {
   const {
     articles: { nodes: articles },
     images: { nodes: images }
   } = data;
-  const findImage = (articleName) =>
-    articleName
-      ? getImage(
-          images.find(
-            (image) => image.relativePath === `articles/${articleName}.png`
-          )?.childImageSharp?.gatsbyImageData
-        )
-      : {};
+  const findImage = (articleName: string) =>
+    getImage(
+      images.find(
+        (image) => image.relativePath === `articles/${articleName}.png`
+      )?.childImageSharp?.gatsbyImageData ?? null
+    );
 
   return (
     <Layout>
@@ -43,20 +62,26 @@ export default function IndexPage({ data }) {
                 <FontAwesomeIcon icon={faArrowCircleLeft} color="black" />
               }
             >
-              {articles.map(({ children: [article] }) => (
-                <Carousel.Item key={article.frontmatter.title}>
-                  <FeaturedPost
-                    {...article.frontmatter}
-                    image={
-                      <GatsbyImage
-                        image={findImage(article.parent.relativeDirectory)}
-                        alt={article.frontmatter.title}
-                      />
-                    }
-                    excerpt={article.excerpt}
-                  />
-                </Carousel.Item>
-              ))}
+              {articles.map(({ children: [article] }) => {
+                const image = findImage(article.parent.relativeDirectory);
+
+                return (
+                  <Carousel.Item key={article.frontmatter.title}>
+                    <FeaturedPost
+                      {...article.frontmatter}
+                      image={
+                        image && (
+                          <GatsbyImage
+                            image={image}
+                            alt={article.frontmatter.title}
+                          />
+                        )
+                      }
+                      excerpt={article.excerpt}
+                    />
+                  </Carousel.Item>
+                );
+              })}
             </Carousel>
           </Col>
         </Row>
@@ -64,10 +89,6 @@ export default function IndexPage({ data }) {
     </Layout>
   );
 }
-
-IndexPage.propTypes = {
-  data: PropTypes.object.isRequired
-};
 
 export const query = graphql`
   query {

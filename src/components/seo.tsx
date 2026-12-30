@@ -1,9 +1,19 @@
-import PropTypes from 'prop-types';
 import { useStaticQuery, graphql } from 'gatsby';
 import { Fragment } from 'react';
 
-function SEO({ description, title }) {
-  const { site } = useStaticQuery(graphql`
+interface SEOProps {
+  description?: string | null;
+  title: string;
+}
+
+interface SiteData {
+  site: {
+    siteMetadata: { title: string; description: string; author: string };
+  };
+}
+
+export default function SEO({ description, title }: SEOProps) {
+  const { site } = useStaticQuery<SiteData>(graphql`
     query {
       site {
         siteMetadata {
@@ -33,14 +43,3 @@ function SEO({ description, title }) {
     </Fragment>
   );
 }
-
-SEO.defaultProps = {
-  description: ``
-};
-
-SEO.propTypes = {
-  description: PropTypes.string,
-  title: PropTypes.string.isRequired
-};
-
-export default SEO;

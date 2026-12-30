@@ -1,12 +1,27 @@
-import { Link, graphql } from 'gatsby';
-import PropTypes from 'prop-types';
+import { Link, graphql, type PageProps } from 'gatsby';
 import { Container, Row, Col, Table } from 'react-bootstrap';
 
 import SEO from 'components/seo';
 import NotFoundPage from 'pages/404';
 import Layout from 'components/layout';
 
-export default function ArticleListing({ data }) {
+interface ArticleListingData {
+  articlesJson: {
+    author: string;
+    title: string;
+    description: string;
+  };
+  allMarkdownRemark: {
+    nodes: {
+      id: string;
+      frontmatter: { date: string; path: string; title: string };
+    }[];
+  };
+}
+
+export default function ArticleListing({
+  data
+}: PageProps<ArticleListingData>) {
   if (!data || !data.allMarkdownRemark) {
     return <NotFoundPage />;
   }
@@ -52,13 +67,6 @@ export default function ArticleListing({ data }) {
     </Layout>
   );
 }
-
-ArticleListing.propTypes = {
-  data: PropTypes.shape({
-    articlesJson: PropTypes.object,
-    allMarkdownRemark: PropTypes.arrayOf(PropTypes.object)
-  })
-};
 
 export const pageQuery = graphql`
   query ($pathPrefix: String!, $articleName: String!) {

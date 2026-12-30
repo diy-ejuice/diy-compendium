@@ -1,12 +1,20 @@
-import { graphql, Link } from 'gatsby';
-import PropTypes from 'prop-types';
+import { graphql, Link, type PageProps } from 'gatsby';
 import { Container, Table } from 'react-bootstrap';
 
 import SEO from 'components/seo';
 import Layout from 'components/layout';
+import type { FlavorList } from 'types';
 import { getListUrl } from 'utils';
 
-export default function Lists({ data }) {
+interface ListsData {
+  allListsJson: {
+    edges: {
+      node: Pick<FlavorList, 'name' | 'code' | 'author' | 'dateAdded'>;
+    }[];
+  };
+}
+
+export default function Lists({ data }: PageProps<ListsData>) {
   const lists = data.allListsJson.edges.map(({ node }) => node);
 
   return (
@@ -46,10 +54,6 @@ export default function Lists({ data }) {
     </Layout>
   );
 }
-
-Lists.propTypes = {
-  data: PropTypes.object.isRequired
-};
 
 export const pageQuery = graphql`
   query {

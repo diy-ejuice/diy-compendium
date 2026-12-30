@@ -1,6 +1,5 @@
 import { Link } from 'gatsby';
 import classNames from 'classnames';
-import PropTypes from 'prop-types';
 import { Fragment } from 'react';
 import { Container, Navbar, Nav, Button, NavDropdown } from 'react-bootstrap';
 import {
@@ -10,13 +9,26 @@ import {
   faWeight,
   faVial,
   faBox,
-  faNewspaper
+  faNewspaper,
+  type IconDefinition
 } from '@fortawesome/free-solid-svg-icons';
 
 import TitleIcon from 'components/titleIcon';
 import { faYoutube } from '@fortawesome/free-brands-svg-icons';
 
-const menuData = {
+interface MenuLink {
+  to: string;
+  title: string;
+  external?: boolean;
+}
+
+interface MenuSection {
+  icon: IconDefinition;
+  title: string;
+  links: MenuLink[];
+}
+
+const menuData: Record<string, MenuSection> = {
   faq: {
     icon: faListOl,
     title: 'FAQ',
@@ -107,7 +119,7 @@ const menuData = {
   }
 };
 
-const Search = (props) => {
+const Search = (props: { mobile?: boolean }) => {
   const baseClass = 'dc-search';
   const classes = classNames(baseClass, [
     props.mobile ? 'd-lg-none' : 'd-lg-block'
@@ -116,11 +128,7 @@ const Search = (props) => {
   return <Nav.Item className={classes} />;
 };
 
-Search.propTypes = {
-  mobile: PropTypes.bool
-};
-
-export default function Header({ siteTitle = '' }) {
+export default function Header({ siteTitle = '' }: { siteTitle?: string }) {
   return (
     <Fragment>
       <Navbar variant="light" bg="light" className="d-none d-sm-flex">
@@ -181,7 +189,3 @@ export default function Header({ siteTitle = '' }) {
     </Fragment>
   );
 }
-
-Header.propTypes = {
-  siteTitle: PropTypes.string
-};

@@ -1,39 +1,37 @@
 import globals from 'globals';
+import { configs } from 'typescript-eslint';
 import reactPlugin from 'eslint-plugin-react';
-import babelParser from '@babel/eslint-parser';
 import prettierPlugin from 'eslint-plugin-prettier/recommended';
 import hooksPlugin from 'eslint-plugin-react-hooks';
-import importPlugin from 'eslint-plugin-import-x';
+import { flatConfigs as importConfigs } from 'eslint-plugin-import-x';
 
 export default [
-  importPlugin.flatConfigs.recommended,
-  importPlugin.flatConfigs.react,
+  { ignores: ['node_modules/**', '.cache/**', 'public/**', '.yarn/**'] },
+  importConfigs.recommended,
+  importConfigs.react,
+  importConfigs.typescript,
+  ...configs.recommended,
   reactPlugin.configs.flat.recommended,
   reactPlugin.configs.flat['jsx-runtime'],
   hooksPlugin.configs.flat['recommended-latest'],
   {
-    ignores: ['node_modules/**'],
     languageOptions: {
-      globals: {
-        ...globals.browser
-      },
-      parser: babelParser,
-      parserOptions: {
-        babelOptions: {
-          presets: [['@babel/preset-react', { runtime: 'automatic' }]]
-        },
-        requireConfigFile: false
-      }
+      globals: globals.browser
     },
     settings: {
       react: {
         version: 'detect'
-      },
-      'import-x/resolver': {
-        node: {
-          paths: ['./src/']
-        }
       }
+    }
+  },
+  {
+    files: ['gatsby-*.js'],
+    languageOptions: {
+      globals: globals.node,
+      sourceType: 'commonjs'
+    },
+    rules: {
+      '@typescript-eslint/no-require-imports': 'off'
     }
   },
   prettierPlugin

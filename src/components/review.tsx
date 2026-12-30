@@ -1,13 +1,17 @@
-import { graphql } from 'gatsby';
-import PropTypes from 'prop-types';
+import { graphql, type PageProps } from 'gatsby';
 import { Container, Row, Col } from 'react-bootstrap';
 import ReactMarkdown from 'react-markdown';
 
 import SEO from 'components/seo';
 import NotFoundPage from 'pages/404';
 import Layout from 'components/layout';
+import type { Review } from 'types';
 
-export default function ReviewPage({ data }) {
+interface ReviewData {
+  reviewsJson: Review | null;
+}
+
+export default function ReviewPage({ data }: PageProps<ReviewData>) {
   if (!data || !data.reviewsJson) {
     return <NotFoundPage />;
   }
@@ -57,12 +61,6 @@ export default function ReviewPage({ data }) {
     </Layout>
   );
 }
-
-ReviewPage.propTypes = {
-  data: PropTypes.shape({
-    reviewsJson: PropTypes.arrayOf(PropTypes.object)
-  })
-};
 
 export const pageQuery = graphql`
   query ($title: String!, $code: String!) {

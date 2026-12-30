@@ -1,12 +1,22 @@
-import { graphql } from 'gatsby';
-import PropTypes from 'prop-types';
+import { graphql, type PageProps } from 'gatsby';
 import { Container, Row, Col } from 'react-bootstrap';
 
 import SEO from 'components/seo';
 import NotFoundPage from 'pages/404';
 import Layout from 'components/layout';
 
-export default function Article({ data }) {
+interface ArticleData {
+  markdownRemark: {
+    html: string;
+    frontmatter: {
+      author?: string | null;
+      title: string;
+      description?: string | null;
+    };
+  } | null;
+}
+
+export default function Article({ data }: PageProps<ArticleData>) {
   if (!data || !data.markdownRemark) {
     return <NotFoundPage />;
   }
@@ -48,12 +58,6 @@ export default function Article({ data }) {
     </Layout>
   );
 }
-
-Article.propTypes = {
-  data: PropTypes.shape({
-    markdownRemark: PropTypes.arrayOf(PropTypes.object)
-  })
-};
 
 export const pageQuery = graphql`
   query ($path: String!) {

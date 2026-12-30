@@ -1,8 +1,22 @@
 import { Link } from 'gatsby';
-import PropTypes from 'prop-types';
+import type { ReactNode } from 'react';
 import { Row, Col } from 'react-bootstrap';
 
-export default function FeaturedPost({ author, image, path, title, excerpt }) {
+interface FeaturedPostProps {
+  author?: string;
+  image?: ReactNode;
+  path: string;
+  title: string;
+  excerpt?: string;
+}
+
+export default function FeaturedPost({
+  author,
+  image,
+  path,
+  title,
+  excerpt
+}: FeaturedPostProps) {
   return (
     <Row>
       <Col md={1}></Col>
@@ -20,11 +34,3 @@ export default function FeaturedPost({ author, image, path, title, excerpt }) {
     </Row>
   );
 }
-
-FeaturedPost.propTypes = {
-  author: PropTypes.string,
-  image: PropTypes.node,
-  path: PropTypes.string.isRequired,
-  title: PropTypes.string.isRequired,
-  excerpt: PropTypes.string
-};

@@ -1,12 +1,15 @@
-import { Fragment } from 'react';
-import PropTypes from 'prop-types';
+import { Fragment, type ReactNode } from 'react';
 import { useStaticQuery, graphql } from 'gatsby';
 
 import Footer from 'components/footer';
 import Header from 'components/header';
 
-export default function Layout({ children }) {
-  const data = useStaticQuery(graphql`
+interface SiteTitleData {
+  site: { siteMetadata: { title: string } };
+}
+
+export default function Layout({ children }: { children: ReactNode }) {
+  const data = useStaticQuery<SiteTitleData>(graphql`
     query SiteTitleQuery {
       site {
         siteMetadata {
@@ -24,7 +27,3 @@ export default function Layout({ children }) {
     </Fragment>
   );
 }
-
-Layout.propTypes = {
-  children: PropTypes.node.isRequired
-};

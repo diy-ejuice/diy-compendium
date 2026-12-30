@@ -1,10 +1,9 @@
-import PropTypes from 'prop-types';
 import { Container, Row, Col, Table } from 'react-bootstrap';
 
 import SEO from 'components/seo';
 import Layout from 'components/layout';
 
-const Icon = (props) => {
+const Icon = (props: { variant: 'yes' | 'maybe' | 'no' }) => {
   let icon = '',
     text = '';
   const label = props.variant;
@@ -31,10 +30,6 @@ const Icon = (props) => {
       {icon} - {text}
     </span>
   );
-};
-
-Icon.propTypes = {
-  variant: PropTypes.string.isRequired
 };
 
 export default function NicotineSafetyPage() {

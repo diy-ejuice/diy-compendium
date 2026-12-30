@@ -1,13 +1,18 @@
-import { graphql } from 'gatsby';
-import PropTypes from 'prop-types';
+import { graphql, type PageProps } from 'gatsby';
 import { Fragment } from 'react';
 import { Card, Container, Table } from 'react-bootstrap';
 import { ReactCountryFlag } from 'react-country-flag';
 
 import Layout from 'components/layout';
 import SEO from 'components/seo';
+import type { FlavorList, Vendor } from 'types';
 
-export default function ListPage({ data }) {
+interface ListData {
+  list: Omit<FlavorList, 'code' | 'dateAdded'>;
+  vendors: { nodes: Vendor[] };
+}
+
+export default function ListPage({ data }: PageProps<ListData>) {
   const vendors = data.vendors.nodes;
   const flavors = data.list.flavors.map((flavor) => {
     const vendor = vendors.find((vend) => vend.code === flavor.vendorCode);
@@ -98,10 +103,6 @@ export default function ListPage({ data }) {
     </Layout>
   );
 }
-
-ListPage.propTypes = {
-  data: PropTypes.object.isRequired
-};
 
 export const pageQuery = graphql`
   query ($code: String) {
